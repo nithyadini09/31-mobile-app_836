@@ -133,6 +133,17 @@
 - Integrated the scoring engine into `dashboardService.js` and `HomeScreen.jsx`.
 - Documented `docs/SCORING_FORMULA.md` and added `tests/scoringEngine.test.js`.
 
+## Module 13: Reports and Analytics
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-print` and `expo-sharing`.
+- Created `src/services/reportService.js` for SQLite analytics, date-range filtering, monthly trends, hazard distribution, HTML report generation, PDF preview, and PDF export/sharing.
+- Rebuilt `src/screens/ReportsScreen.jsx` with overall score, category comparisons, date range filter, completed/pending/hazard stats, monthly trends, score history, and PDF preview/share buttons.
+- Added `tests/reports.test.js`.
+
+
 
 
 
