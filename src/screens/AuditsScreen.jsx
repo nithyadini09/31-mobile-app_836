@@ -50,6 +50,21 @@ export function AuditsScreen() {
             </View>
           </AppCard>
         </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.8} onPress={() => router.push('/fire-safety')}>
+          <AppCard style={styles.auditCard}>
+            <View style={styles.row}>
+              <Ionicons name="bonfire-outline" size={26} color="#EA580C" />
+              <View style={styles.info}>
+                <Text style={styles.cardTitle}>Fire Safety Inspection</Text>
+                <Text style={styles.cardSubtitle}>
+                  12-point extinguisher, smoke detector & evacuation audit
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={THEME.colors.textSecondary} />
+            </View>
+          </AppCard>
+        </TouchableOpacity>
       </ScreenContainer>
     </View>
   );

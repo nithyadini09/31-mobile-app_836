@@ -72,6 +72,17 @@
 - Connected `AuditsScreen.jsx` to `/electrical-safety`.
 - Added `tests/electricalSafety.test.js`.
 
+## Module 07: Fire Safety Inspection
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/fireSafetyService.js` with all 12 Fire Safety checklist items, SQLite seeding, save/edit inspection records, expiry & next-due tracking, overdue indicators, photo evidence hooks, and history.
+- Built `src/screens/FireSafetyScreen.jsx` and `app/fire-safety.jsx` with status badges, overdue badges, expiry/due date inputs, and the Fire Safety Guidance modal (evacuate immediately, no dangerous firefighting, call emergency services).
+- Connected `AuditsScreen.jsx` to `/fire-safety`.
+- Added `tests/fireSafety.test.js`.
+
+
 
 
 
