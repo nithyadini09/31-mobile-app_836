@@ -35,6 +35,21 @@ export function AuditsScreen() {
             </View>
           </AppCard>
         </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.8} onPress={() => router.push('/electrical-safety')}>
+          <AppCard style={styles.auditCard}>
+            <View style={styles.row}>
+              <Ionicons name="flash-outline" size={26} color={THEME.colors.warning} />
+              <View style={styles.info}>
+                <Text style={styles.cardTitle}>Electrical Safety Inspection</Text>
+                <Text style={styles.cardSubtitle}>
+                  10-point wiring, sockets, breakers & overheating audit
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={THEME.colors.textSecondary} />
+            </View>
+          </AppCard>
+        </TouchableOpacity>
       </ScreenContainer>
     </View>
   );

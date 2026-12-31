@@ -62,6 +62,17 @@
 - Connected `AuditsScreen.jsx` to `/gas-safety`.
 - Added `tests/gasSafety.test.js`.
 
+## Module 06: Electrical Safety Inspection
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/electricalSafetyService.js` with all 10 Electrical Safety checklist items, SQLite seeding, save/edit inspection records, photo evidence & reminder hooks, completion calculation, and history.
+- Built `src/screens/ElectricalSafetyScreen.jsx` and `app/electrical-safety.jsx` with status badges, notes, dates, photo attachment interface, and the Electrical Hazard Warning modal (never touch live wiring, switch off power only when safe, hire a qualified electrician, no DIY repair instructions).
+- Connected `AuditsScreen.jsx` to `/electrical-safety`.
+- Added `tests/electricalSafety.test.js`.
+
+
 
 
 
