@@ -6,3 +6,4 @@ export { ScreenContainer } from './ScreenContainer';
 export { LoadingIndicator } from './LoadingIndicator';
 export { EmptyState } from './EmptyState';
 export { SectionHeader } from './SectionHeader';
+export { PhotoEvidencePicker } from './PhotoEvidencePicker';

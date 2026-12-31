@@ -92,6 +92,18 @@
 - Connected `AuditsScreen.jsx` to `/child-safety`.
 - Added `tests/childSafety.test.js`.
 
+## Module 09: Photo Evidence and Inspection Records
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-image-picker` and `expo-file-system`.
+- Created `src/services/photoEvidenceService.js` for camera/gallery capture, persistent `documentDirectory/evidence/` storage, duplicate avoidance, permission denial handling, SQLite `PhotoEvidence` CRUD, and safe file cleanup.
+- Built `src/components/PhotoEvidencePicker.jsx` with multi-image support, thumbnail strip, full-screen preview modal, replace, and delete actions.
+- Integrated `PhotoEvidencePicker` into Gas, Electrical, Fire, and Child Safety inspection screens.
+- Added `tests/photoEvidence.test.js`.
+
+
 
 
 

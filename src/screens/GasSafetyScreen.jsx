@@ -18,7 +18,9 @@ import {
   SectionHeader,
   LoadingIndicator,
   EmptyState,
+  PhotoEvidencePicker,
 } from '../components';
+import { savePhotoEvidence } from '../services/photoEvidenceService';
 import { useAuth } from '../context/AuthContext';
 import {
   getGasSafetyChecklist,
@@ -52,7 +54,7 @@ export function GasSafetyScreen() {
   const [notes, setNotes] = useState('');
   const [inspectedAt, setInspectedAt] = useState('');
   const [nextInspectionAt, setNextInspectionAt] = useState('');
-  const [photoUri, setPhotoUri] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
 
   const loadData = useCallback(async () => {
@@ -85,14 +87,14 @@ export function GasSafetyScreen() {
         : new Date().toISOString().slice(0, 10)
     );
     setNextInspectionAt('');
-    setPhotoUri('');
+    setPhotos([]);
   }
 
   async function handleSave() {
     if (!selectedItem || !householdId || !userId) return;
     setSaving(true);
     try {
-      await saveGasInspection({
+      const saved = await saveGasInspection({
         existingRecordId: selectedItem.latestInspection?.id || null,
         householdId,
         checklistItemId: selectedItem.id,
@@ -103,8 +105,11 @@ export function GasSafetyScreen() {
         nextInspectionAt: nextInspectionAt
           ? new Date(nextInspectionAt).toISOString()
           : undefined,
-        photoUri: photoUri || null,
       });
+
+      for (const uri of photos) {
+        await savePhotoEvidence(saved.id, uri, 'Gas Safety Evidence');
+      }
 
       const isLeakItem = selectedItem.id === 'gas_item_5';
       const isUnsafe = status === 'Failed' || status === 'Needs Attention';
@@ -260,15 +265,7 @@ export function GasSafetyScreen() {
               placeholder="Add observations or service notes"
             />
 
-            <TouchableOpacity
-              style={styles.photoStub}
-              onPress={() => setPhotoUri('pending://photo-module-attachment')}
-            >
-              <Ionicons name="camera-outline" size={20} color={THEME.colors.secondary} />
-              <Text style={styles.photoStubText}>
-                {photoUri ? 'Photo Evidence Attached (Ready)' : 'Attach Photo Evidence (Photo Module)'}
-              </Text>
-            </TouchableOpacity>
+            <PhotoEvidencePicker photos={photos} onChange={setPhotos} />
 
             <View style={styles.modalActions}>
               <AppButton

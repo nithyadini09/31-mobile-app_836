@@ -18,7 +18,9 @@ import {
   SectionHeader,
   LoadingIndicator,
   EmptyState,
+  PhotoEvidencePicker,
 } from '../components';
+import { savePhotoEvidence } from '../services/photoEvidenceService';
 import { useAuth } from '../context/AuthContext';
 import {
   getFireSafetyChecklist,
@@ -52,7 +54,7 @@ export function FireSafetyScreen() {
   const [inspectedAt, setInspectedAt] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
   const [nextDueAt, setNextDueAt] = useState('');
-  const [photoUri, setPhotoUri] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
 
   const loadData = useCallback(async () => {
@@ -86,14 +88,14 @@ export function FireSafetyScreen() {
     );
     setExpiryDate('');
     setNextDueAt('');
-    setPhotoUri('');
+    setPhotos([]);
   }
 
   async function handleSave() {
     if (!selectedItem || !householdId || !userId) return;
     setSaving(true);
     try {
-      await saveFireInspection({
+      const saved = await saveFireInspection({
         existingRecordId: selectedItem.latestInspection?.id || null,
         householdId,
         checklistItemId: selectedItem.id,
@@ -103,8 +105,11 @@ export function FireSafetyScreen() {
         inspectedAt: inspectedAt ? new Date(inspectedAt).toISOString() : undefined,
         expiryDate: expiryDate ? new Date(expiryDate).toISOString() : undefined,
         nextDueAt: nextDueAt ? new Date(nextDueAt).toISOString() : undefined,
-        photoUri: photoUri || null,
       });
+
+      for (const uri of photos) {
+        await savePhotoEvidence(saved.id, uri, 'Fire Safety Evidence');
+      }
 
       setSelectedItem(null);
       await loadData();
@@ -266,15 +271,7 @@ export function FireSafetyScreen() {
                 placeholder="Add observations"
               />
 
-              <TouchableOpacity
-                style={styles.photoStub}
-                onPress={() => setPhotoUri('pending://photo-module-attachment')}
-              >
-                <Ionicons name="camera-outline" size={20} color={THEME.colors.secondary} />
-                <Text style={styles.photoStubText}>
-                  {photoUri ? 'Photo Evidence Attached (Ready)' : 'Attach Photo Evidence (Photo Module)'}
-                </Text>
-              </TouchableOpacity>
+              <PhotoEvidencePicker photos={photos} onChange={setPhotos} />
 
               <View style={styles.modalActions}>
                 <AppButton

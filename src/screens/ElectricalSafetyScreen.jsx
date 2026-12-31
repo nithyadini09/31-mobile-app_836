@@ -18,7 +18,9 @@ import {
   SectionHeader,
   LoadingIndicator,
   EmptyState,
+  PhotoEvidencePicker,
 } from '../components';
+import { savePhotoEvidence } from '../services/photoEvidenceService';
 import { useAuth } from '../context/AuthContext';
 import {
   getElectricalSafetyChecklist,
@@ -51,7 +53,7 @@ export function ElectricalSafetyScreen() {
   const [notes, setNotes] = useState('');
   const [inspectedAt, setInspectedAt] = useState('');
   const [nextInspectionAt, setNextInspectionAt] = useState('');
-  const [photoUri, setPhotoUri] = useState('');
+  const [photos, setPhotos] = useState([]);
   const [saving, setSaving] = useState(false);
 
   const loadData = useCallback(async () => {
@@ -84,14 +86,14 @@ export function ElectricalSafetyScreen() {
         : new Date().toISOString().slice(0, 10)
     );
     setNextInspectionAt('');
-    setPhotoUri('');
+    setPhotos([]);
   }
 
   async function handleSave() {
     if (!selectedItem || !householdId || !userId) return;
     setSaving(true);
     try {
-      await saveElectricalInspection({
+      const saved = await saveElectricalInspection({
         existingRecordId: selectedItem.latestInspection?.id || null,
         householdId,
         checklistItemId: selectedItem.id,
@@ -102,8 +104,11 @@ export function ElectricalSafetyScreen() {
         nextInspectionAt: nextInspectionAt
           ? new Date(nextInspectionAt).toISOString()
           : undefined,
-        photoUri: photoUri || null,
       });
+
+      for (const uri of photos) {
+        await savePhotoEvidence(saved.id, uri, 'Electrical Safety Evidence');
+      }
 
       const isUnsafe = status === 'Failed' || status === 'Needs Attention';
       setSelectedItem(null);
@@ -250,15 +255,7 @@ export function ElectricalSafetyScreen() {
               placeholder="Add observations"
             />
 
-            <TouchableOpacity
-              style={styles.photoStub}
-              onPress={() => setPhotoUri('pending://photo-module-attachment')}
-            >
-              <Ionicons name="camera-outline" size={20} color={THEME.colors.secondary} />
-              <Text style={styles.photoStubText}>
-                {photoUri ? 'Photo Evidence Attached (Ready)' : 'Attach Photo Evidence (Photo Module)'}
-              </Text>
-            </TouchableOpacity>
+            <PhotoEvidencePicker photos={photos} onChange={setPhotos} />
 
             <View style={styles.modalActions}>
               <AppButton
