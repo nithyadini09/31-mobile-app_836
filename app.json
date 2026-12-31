@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "HomeSafe Checklist",
+    "slug": "homesafe-checklist",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "homesafe-checklist",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#142B4A",
+      "resizeMode": "contain"
+    },
+    "android": {
+      "package": "com.kprcas.homesafechecklist",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#142B4A"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
