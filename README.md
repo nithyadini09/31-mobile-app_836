@@ -48,3 +48,10 @@ tests/              # Jest unit & component tests
 - Lint: `npm run lint`
 - Tests: `npm test`
 - Expo config check: `npx expo config --type public`
+
+## Module 02: Authentication & Onboarding
+
+- **Offline-First Local Auth:** Credentials are salted and hashed with SHA-256 (`expo-crypto`) and stored in `expo-secure-store`. Plain-text passwords are never stored.
+- **Session Persistence:** Active sessions are restored automatically on app launch via `AuthContext` and `app/_layout.jsx`.
+- **Household Setup:** Users configure their household name, optional address, type, and member count before accessing the main tabs.
+

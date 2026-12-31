@@ -1,16 +1,18 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import {
   ScreenContainer,
   AppHeader,
   AppCard,
   SectionHeader,
-  EmptyState,
-  AppButton,
 } from '../components';
 import { THEME } from '../constants/theme';
 
 export function AuditsScreen() {
+  const router = useRouter();
+
   return (
     <View style={styles.root}>
       <AppHeader
@@ -18,19 +20,21 @@ export function AuditsScreen() {
         subtitle="Room-by-room inspection checklists"
       />
       <ScreenContainer>
-        <SectionHeader title="Active Checklists" />
-        <AppCard>
-          <Text style={styles.cardTitle}>Monthly Fire & Electrical Audit</Text>
-          <Text style={styles.cardSubtitle}>12 of 15 items verified • Last updated today</Text>
-        </AppCard>
-
-        <SectionHeader title="Scheduled Audits" />
-        <EmptyState
-          icon="clipboard-outline"
-          title="No Custom Audits Yet"
-          description="Create a tailored safety checklist for your kitchen, garage, or outdoor areas."
-          action={<AppButton title="New Audit" onPress={() => {}} />}
-        />
+        <SectionHeader title="Available Safety Audits" />
+        <TouchableOpacity activeOpacity={0.8} onPress={() => router.push('/gas-safety')}>
+          <AppCard style={styles.auditCard}>
+            <View style={styles.row}>
+              <Ionicons name="flame-outline" size={26} color={THEME.colors.danger} />
+              <View style={styles.info}>
+                <Text style={styles.cardTitle}>Gas Safety Inspection</Text>
+                <Text style={styles.cardSubtitle}>
+                  10-point LPG cylinder, hose, regulator & ventilation audit
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={THEME.colors.textSecondary} />
+            </View>
+          </AppCard>
+        </TouchableOpacity>
       </ScreenContainer>
     </View>
   );
@@ -41,15 +45,26 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: THEME.colors.background,
   },
+  auditCard: {
+    marginBottom: THEME.spacing.xs,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: THEME.spacing.md,
+  },
+  info: {
+    flex: 1,
+  },
   cardTitle: {
     fontSize: THEME.typography.sizes.md,
     fontWeight: THEME.typography.weights.semibold,
     color: THEME.colors.text,
   },
   cardSubtitle: {
-    fontSize: THEME.typography.sizes.sm,
+    fontSize: THEME.typography.sizes.xs,
     color: THEME.colors.textSecondary,
-    marginTop: THEME.spacing.xs,
+    marginTop: 2,
   },
 });
 

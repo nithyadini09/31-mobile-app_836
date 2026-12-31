@@ -14,3 +14,54 @@
 - Built 7 reusable foundation components (`AppButton`, `AppCard`, `AppHeader`, `ScreenContainer`, `LoadingIndicator`, `EmptyState`, `SectionHeader`).
 - Configured 5 bottom navigation tabs (`Home`, `Audits`, `Alerts`, `Reports`, `Profile`) with functional foundation screens.
 - Added ESLint (`eslint.config.js`) and Jest (`jest.config.js`, `tests/components.test.jsx`).
+
+## Module 02: Authentication and Onboarding
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-secure-store`, `@react-native-async-storage/async-storage`, and `expo-crypto`.
+- Implemented salted SHA-256 password hashing (`src/utils/crypto.js`) and input validation (`src/utils/validation.js`).
+- Built `storageService.js`, `authService.js`, and `householdService.js` for offline-first local authentication and household management.
+- Created `AuthContext.jsx` for session restoration, login, registration, logout, and profile/household updates.
+- Built `AppInput.jsx` (with password visibility toggle) and onboarding/auth screens: `WelcomeScreen`, `LoginScreen`, `RegisterScreen`, `ForgotPasswordScreen`, and `HouseholdSetupScreen`.
+- Connected Expo Router auth protection in `app/_layout.jsx` and `app/(auth)/_layout.jsx`.
+- Updated `ProfileScreen.jsx` with user profile editing, household profile link, and logout.
+- Added unit tests in `tests/auth.test.js`.
+
+## Module 03: SQLite Database and Data Management
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-sqlite` compatible with Expo SDK 58.
+- Created SQLite schema (`src/database/schema.js`) with all 11 tables, primary/foreign keys, unique constraints, timestamps, and indexes.
+- Implemented versioned migrations (`src/database/migrations.js`) and database initialization/transaction helper (`src/database/db.js`).
+- Seeded initial safety categories: Gas Safety, Electrical Safety, Fire Safety, Child Safety.
+- Built `categoryService.js` and `inspectionService.js` for CRUD operations.
+- Connected `authService.js` and `householdService.js` to SQLite `Users` and `Households` tables while preserving `SecureStore` session management and salted SHA-256 password hashing.
+- Documented `docs/DATABASE_SCHEMA.md` and added `tests/database.test.js`.
+
+## Module 04: Main Dashboard
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/dashboardService.js` to query real SQLite data (`SafetyCategories`, `InspectionRecords`, `Reminders`, `SafetyScoreHistory`).
+- Prepared the `SafetyScoreHistory` interface for Module 12's scoring engine and displayed a clear pending state (`-- / 100`) instead of faking scores.
+- Rebuilt `src/screens/HomeScreen.jsx` with personal welcome, household name, overall safety score card, completion progress bar, completed/pending/overdue metrics, 4 category cards, critical hazard alerts, upcoming reminders, recent activity, quick actions, and pull-to-refresh.
+- Added `tests/dashboard.test.js`.
+
+## Module 05: Gas Safety Inspection
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/gasSafetyService.js` with all 10 Gas Safety checklist items, SQLite seeding, save/edit inspection records, photo evidence & reminder hooks, completion calculation (excluding `Not Inspected`), unresolved hazards, and history.
+- Built `src/screens/GasSafetyScreen.jsx` and `app/gas-safety.jsx` with status badges, notes, inspection/next dates, photo evidence attachment interface, and the prominent critical gas leak emergency warning.
+- Connected `AuditsScreen.jsx` to `/gas-safety`.
+- Added `tests/gasSafety.test.js`.
+
+
+
+
