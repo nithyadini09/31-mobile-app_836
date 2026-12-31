@@ -123,6 +123,17 @@
 - Rebuilt `src/screens/AlertsScreen.jsx` with Upcoming, Overdue, and History tabs, reminder creation/editing modal, and honest Expo Go vs EAS build guidance.
 - Added `tests/notifications.test.js`.
 
+## Module 12: Household Safety Scoring Engine
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/scoringEngineService.js` with equal 25% weights across Gas, Electrical, Fire, and Child Safety.
+- Implemented deterministic scoring (`Passed = 1.0`, `Needs Attention = 0.5`, `Failed = 0.0`, `Not Inspected = 0.0`), provisional labeling for incomplete categories, improvement suggestions, and `SafetyScoreHistory` persistence.
+- Integrated the scoring engine into `dashboardService.js` and `HomeScreen.jsx`.
+- Documented `docs/SCORING_FORMULA.md` and added `tests/scoringEngine.test.js`.
+
+
 
 
 

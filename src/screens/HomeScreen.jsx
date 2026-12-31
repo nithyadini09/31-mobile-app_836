@@ -112,9 +112,9 @@ export function HomeScreen() {
               <View>
                 <Text style={styles.scoreLabel}>Overall Safety Score</Text>
                 <Text style={styles.scoreSub}>
-                  {data?.scoreStatus === 'available'
-                    ? 'Calculated from verified inspections'
-                    : 'Scoring engine pending (Module 12)'}
+                  {data?.isProvisional
+                    ? 'Provisional score (incomplete categories)'
+                    : 'Verified from all 4 safety categories'}
                 </Text>
               </View>
               <View style={styles.scoreBadge}>
@@ -209,6 +209,9 @@ export function HomeScreen() {
                     color={cat.color || THEME.colors.primary}
                   />
                   <Text style={styles.categoryName}>{cat.name}</Text>
+                  <Text style={styles.categoryScore}>
+                    {data?.categoryScores?.[cat.id]?.score ?? 0}/100
+                  </Text>
                 </AppCard>
               </TouchableOpacity>
             ))}
@@ -453,6 +456,11 @@ const styles = StyleSheet.create({
     fontWeight: THEME.typography.weights.semibold,
     color: THEME.colors.text,
     textAlign: 'center',
+  },
+  categoryScore: {
+    fontSize: THEME.typography.sizes.xs,
+    fontWeight: THEME.typography.weights.bold,
+    color: THEME.colors.secondary,
   },
   listCard: {
     marginBottom: THEME.spacing.xs,

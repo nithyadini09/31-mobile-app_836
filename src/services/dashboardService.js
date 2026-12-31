@@ -1,5 +1,6 @@
 import { executeQuery, getFirstRow } from '../database/db';
 import { getAllCategories } from './categoryService';
+import { recalculateAndSaveScore } from './scoringEngineService';
 
 /**
  * Loads all dynamic dashboard metrics for a household from SQLite.
@@ -28,7 +29,7 @@ export async function getDashboardData(householdId, userId) {
 
   const [
     categories,
-    latestScoreRow,
+    scoreResult,
     inspectionCounts,
     overdueRow,
     criticalAlerts,
@@ -36,12 +37,7 @@ export async function getDashboardData(householdId, userId) {
     recentActivity,
   ] = await Promise.all([
     getAllCategories(),
-    getFirstRow(
-      `SELECT score, recorded_at FROM SafetyScoreHistory
-       WHERE household_id = ?
-       ORDER BY recorded_at DESC LIMIT 1;`,
-      [householdId]
-    ),
+    recalculateAndSaveScore(householdId),
     getFirstRow(
       `SELECT
          COUNT(*) AS total,
@@ -93,8 +89,12 @@ export async function getDashboardData(householdId, userId) {
 
   return {
     categories,
-    safetyScore: latestScoreRow ? Number(latestScoreRow.score) : null,
-    scoreStatus: latestScoreRow ? 'available' : 'pending',
+    safetyScore: scoreResult.overallScore,
+    scoreStatus: 'available',
+    isProvisional: scoreResult.isProvisional,
+    categoryScores: scoreResult.categoryScores,
+    suggestions: scoreResult.suggestions,
+    scoreHistory: scoreResult.history,
     stats: {
       total,
       completed,
