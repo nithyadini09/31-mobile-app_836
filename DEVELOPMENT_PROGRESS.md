@@ -113,6 +113,17 @@
 - Connected `HomeScreen.jsx` and `ProfileScreen.jsx` to `/emergency-contacts`.
 - Added `tests/emergencyContacts.test.js`.
 
+## Module 11: Notifications and Reminder Management
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-notifications`.
+- Created `src/services/notificationService.js` supporting all 9 reminder types, recurrence options (`None`, `Daily`, `Weekly`, `Monthly`, `Yearly`), Android permission handling, duplicate schedule prevention, SQLite `Reminders` & `Notifications` persistence, and completion/deletion.
+- Rebuilt `src/screens/AlertsScreen.jsx` with Upcoming, Overdue, and History tabs, reminder creation/editing modal, and honest Expo Go vs EAS build guidance.
+- Added `tests/notifications.test.js`.
+
+
 
 
 
