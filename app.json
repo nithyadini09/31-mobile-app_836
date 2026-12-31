@@ -3,6 +3,9 @@
     "name": "HomeSafe Checklist",
     "slug": "homesafe-checklist",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "orientation": "portrait",
     "scheme": "homesafe-checklist",
     "userInterfaceStyle": "light",

@@ -154,6 +154,16 @@
 - Upgraded `src/screens/ProfileScreen.jsx` with profile editing, member management, preferences, backup/restore, privacy/about info, and logout.
 - Added `tests/settingsData.test.js`.
 
+## Module 15: Final Integration, Testing and Android Release
+
+**Status:** Completed (Ready for Manual Git Commit & EAS Login)
+
+### Completed Tasks
+- Configured `eas.json` (`development`, `preview` APK, `production` AAB) and `runtimeVersion` policy in `app.json`.
+- Created `docs/USER_GUIDE.md`, `docs/ANDROID_BUILD_GUIDE.md`, and `docs/TESTING_REPORT.md`.
+- Verified ESLint (0 errors) and Expo public config (`npx expo config --type public`).
+
+
 
 
 
