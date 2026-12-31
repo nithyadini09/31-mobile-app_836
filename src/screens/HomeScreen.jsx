@@ -179,6 +179,12 @@ export function HomeScreen() {
               onPress={() => router.push('/(tabs)/alerts')}
               style={styles.actionBtn}
             />
+            <AppButton
+              title="Emergency"
+              variant="danger"
+              onPress={() => router.push('/emergency-contacts')}
+              style={styles.actionBtn}
+            />
           </View>
 
           {/* Four Safety Categories */}

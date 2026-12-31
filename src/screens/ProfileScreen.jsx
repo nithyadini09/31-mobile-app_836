@@ -96,6 +96,13 @@ export function ProfileScreen() {
           ) : null}
         </AppCard>
 
+        <SectionHeader title="Emergency & Safety" />
+        <AppButton
+          title="Manage Emergency Contacts"
+          variant="secondary"
+          onPress={() => router.push('/emergency-contacts')}
+        />
+
         <SectionHeader title="Application Info" />
         <AppCard>
           <Text style={styles.itemTitle}>HomeSafe Checklist</Text>

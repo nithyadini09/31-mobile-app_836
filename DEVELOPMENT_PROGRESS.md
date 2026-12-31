@@ -103,6 +103,17 @@
 - Integrated `PhotoEvidencePicker` into Gas, Electrical, Fire, and Child Safety inspection screens.
 - Added `tests/photoEvidence.test.js`.
 
+## Module 10: Emergency Contact Management
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/emergencyContactService.js` with India-specific default emergency numbers (`112`, `101`, `108`), SQLite `EmergencyContacts` CRUD, phone validation, and safe `Linking` dialer opening.
+- Built `src/screens/EmergencyContactsScreen.jsx` and `app/emergency-contacts.jsx` with prominent default emergency cards, search, category/favourite filters, and add/edit/delete modal.
+- Connected `HomeScreen.jsx` and `ProfileScreen.jsx` to `/emergency-contacts`.
+- Added `tests/emergencyContacts.test.js`.
+
+
 
 
 
