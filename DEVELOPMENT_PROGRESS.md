@@ -82,6 +82,17 @@
 - Connected `AuditsScreen.jsx` to `/fire-safety`.
 - Added `tests/fireSafety.test.js`.
 
+## Module 08: Child Safety Inspection
+
+**Status:** Completed
+
+### Completed Tasks
+- Created `src/services/childSafetyService.js` with all 12 Child Safety checklist items, SQLite seeding, save/edit inspection records, corrective action notes, photo evidence & reminder hooks, and history.
+- Built `src/screens/ChildSafetyScreen.jsx` and `app/child-safety.jsx` with status badges, safe storage & prevention banner, corrective action notes input, and Child Safety Hazard Warning modal.
+- Connected `AuditsScreen.jsx` to `/child-safety`.
+- Added `tests/childSafety.test.js`.
+
+
 
 
 

@@ -65,6 +65,21 @@ export function AuditsScreen() {
             </View>
           </AppCard>
         </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.8} onPress={() => router.push('/child-safety')}>
+          <AppCard style={styles.auditCard}>
+            <View style={styles.row}>
+              <Ionicons name="happy-outline" size={26} color={THEME.colors.success} />
+              <View style={styles.info}>
+                <Text style={styles.cardTitle}>Child Safety Inspection</Text>
+                <Text style={styles.cardSubtitle}>
+                  12-point childproofing, storage & furniture stability audit
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={THEME.colors.textSecondary} />
+            </View>
+          </AppCard>
+        </TouchableOpacity>
       </ScreenContainer>
     </View>
   );
