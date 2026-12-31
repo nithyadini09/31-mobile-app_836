@@ -55,3 +55,9 @@ tests/              # Jest unit & component tests
 - **Session Persistence:** Active sessions are restored automatically on app launch via `AuthContext` and `app/_layout.jsx`.
 - **Household Setup:** Users configure their household name, optional address, type, and member count before accessing the main tabs.
 
+## Module 14: Settings, Household Management & Data Control
+
+- **Household Members:** Add, edit, and remove household members with roles and contact details in SQLite (`HouseholdMembers`).
+- **Preferences:** Notification, reminder, and theme preferences persisted locally.
+- **Backup & Restore:** Export household data and inspection history as JSON (excluding password hashes) and restore from validated backup files.
+

@@ -143,6 +143,18 @@
 - Rebuilt `src/screens/ReportsScreen.jsx` with overall score, category comparisons, date range filter, completed/pending/hazard stats, monthly trends, score history, and PDF preview/share buttons.
 - Added `tests/reports.test.js`.
 
+## Module 14: Settings, Household Management and Data Control
+
+**Status:** Completed
+
+### Completed Tasks
+- Installed `expo-document-picker`.
+- Created `src/services/memberService.js` for SQLite `HouseholdMembers` CRUD.
+- Created `src/services/settingsService.js` for preferences persistence, JSON backup export (excluding `password_hash`), backup validation, and transactional SQLite restore.
+- Upgraded `src/screens/ProfileScreen.jsx` with profile editing, member management, preferences, backup/restore, privacy/about info, and logout.
+- Added `tests/settingsData.test.js`.
+
+
 
 
 
